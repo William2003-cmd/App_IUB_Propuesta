@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUB Go - Prototipo Completo de Usabilidad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <!-- MARCO DE TELÉFONO MÓVIL -->
+  <div class="relative w-full max-w-[385px] h-[800px] bg-slate-50 rounded-[44px] shadow-2xl border-[10px] border-slate-800 overflow-hidden flex flex-col">
+    
+    <!-- Barra de estado superior -->
+    <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-xs font-bold text-slate-800 z-20">
+      <span>9:41</span>
+      <div class="w-24 h-5 bg-slate-900 rounded-full"></div>
+      <div class="flex items-center gap-1.5">
+        <span>5G</span>
+        <div class="w-5 h-2.5 border border-slate-800 rounded-sm p-0.5">
+          <div class="w-full h-full bg-emerald-500 rounded-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANTALLA 1: LOGIN SIN FRICCIÓN             -->
+    <!-- ========================================== -->
+    <div id="screen-login" class="flex-1 flex flex-col justify-between p-6 bg-white animate-fade overflow-y-auto no-scrollbar">
+      <div class="mt-2">
+        <!-- Logo y Estado del Servidor -->
+        <div class="flex justify-between items-center mb-5">
+          <div class="w-13 h-13 px-3.5 py-2.5 rounded-2xl bg-blue-700 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-200">
+            IUB
+          </div>
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-[11px] font-bold text-emerald-800">Servidor SSO Activo</span>
+          </div>
+        </div>
+
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Bienvenido a IUB Go</h1>
+        <p class="text-xs text-slate-500 mt-1">Acceso académico unificado, estable y sin bloqueos.</p>
+
+        <!-- Formulario -->
+        <div class="mt-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Institucional</label>
+            <input id="input-email" type="email" value="w.delahoz@unibarranquilla.edu.co"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-blue-600 bg-slate-50" />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Contraseña</label>
+              <button onclick="showToast('Enlace de restablecimiento enviado a tu correo personal')" class="text-xs font-semibold text-blue-600 hover:underline">
+                ¿Olvidaste tu clave?
+              </button>
+            </div>
+            <input id="input-pass" type="password" value="••••••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-blue-600 bg-slate-50" />
+          </div>
+
+          <button onclick="loginSuccess()"
+            class="w-full py-3 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-[0.98] transition text-white font-bold text-sm shadow-md shadow-blue-200 mt-1">
+            Iniciar Sesión
+          </button>
+        </div>
+
+        <!-- Botón clave que resuelve la problemática del parcial -->
+        <button onclick="toggleHelpModal(true)"
+          class="w-full mt-3 py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <span>⚠️</span>
+          <span>¿Tus datos correctos fallan? Solución rápida</span>
+        </button>
+      </div>
+
+      <!-- Acceso Biométrico Rápido -->
+      <div class="pt-4 border-t border-slate-100 text-center">
+        <p class="text-[11px] text-slate-400 mb-2.5">O ingresa al instante sin escribir contraseñas</p>
+        <button onclick="loginBiometric()"
+          class="w-full py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50/50 active:scale-[0.98] transition flex items-center justify-center gap-2.5 text-slate-700 font-bold text-sm">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+          Entrar con Huella / FaceID
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANTALLA 2: APP PRINCIPAL (CONTENEDOR)     -->
+    <!-- ========================================== -->
+    <div id="screen-app" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
+      
+      <!-- Header App -->
+      <div class="bg-white px-5 py-3.5 border-b border-slate-100 flex justify-between items-center">
+        <div>
+          <p class="text-[11px] text-slate-400 font-semibold">Diseño Gráfico • VI Semestre</p>
+          <h2 class="text-base font-extrabold text-slate-900">Hola, Usuario👋</h2>
+        </div>
+        <button onclick="logout()" title="Cerrar sesión" class="text-xs font-semibold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+          Salir
+        </button>
+      </div>
+
+      <!-- Contenido Dinámico de Pestañas -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 no-scrollbar">
+
+        <!-- ================================= -->
+        <!-- TAB 1: INICIO                     -->
+        <!-- ================================= -->
+        <div id="tab-inicio" class="space-y-4 animate-fade">
+          
+          <!-- Tarjeta Carnet Digital Rápido -->
+          <div class="bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 rounded-2xl p-4 text-white shadow-lg shadow-blue-200">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full font-semibold">Estudiante Activo</span>
+                <h3 class="font-bold text-base mt-2">Usuario</h3>
+                <p class="text-xs text-blue-200">ID: 1045789210 • Sede Soledad</p>
+              </div>
+              <button onclick="toggleQRModal(true)" class="bg-white text-blue-800 font-bold text-xs px-3 py-2 rounded-xl shadow hover:bg-blue-50 active:scale-95 transition">
+                Ver Carnet QR
+              </button>
+            </div>
+          </div>
+
+          <!-- Próxima Clase (Interactiva para ver ubicación) -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tu Próxima Clase</h4>
+              <span class="text-[11px] text-blue-600 font-semibold">Toca para ubicarte</span>
+            </div>
+            <div onclick="toggleLocationGuide()" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200/80 hover:border-blue-400 transition shadow-xs">
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">En 15 minutos</span>
+                <span class="text-xs font-semibold text-slate-500">10:00 AM - 12:00 PM</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Usabilidad y Experiencia de Usuario</h3>
+              <p class="text-xs text-slate-500 mt-1">📍 Bloque B • Salón 304</p>
+              
+              <!-- Guía desplegable de ubicación -->
+              <div id="location-guide" class="hidden mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600 bg-blue-50/60 p-2.5 rounded-xl">
+                <strong>🧭 Cómo llegar:</strong> Entra por portería principal, sube al <strong>Piso 3 del Bloque B</strong>; es el segundo salón a mano derecha frente a las escaleras.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accesos Rápidos -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Resumen Académico</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="switchTab('notas')" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 text-left hover:border-blue-500 transition">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-sm mb-2">4.5</div>
+                <p class="text-xs font-bold text-slate-800">Promedio Actual</p>
+                <p class="text-[11px] text-slate-400">Ver notas por corte</p>
+              </button>
+              <button onclick="switchTab('servicios')" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 text-left hover:border-blue-500 transition">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold mb-2">🖥️</div>
+                <p class="text-xs font-bold text-slate-800">3 Salas Libres</p>
+                <p class="text-[11px] text-slate-400">Reservar espacio</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================= -->
+        <!-- TAB 2: HORARIO                    -->
+        <!-- ================================= -->
+        <div id="tab-horario" class="hidden space-y-3 animate-fade">
+          <div class="flex justify-between items-center">
+            <h3 class="font-extrabold text-slate-900 text-base">Horario de Hoy</h3>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Viernes</span>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-emerald-500 shadow-xs">
+            <span class="text-[11px] font-bold text-emerald-600">08:00 AM - 10:00 AM • Finalizada</span>
+            <h4 class="font-bold text-sm text-slate-800 mt-0.5">Diseño de Interfaces (UI)</h4>
+            <p class="text-xs text-slate-500 mt-1">Sala de Cómputo 2 • Bloque A</p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-amber-500 shadow-xs">
+            <span class="text-[11px] font-bold text-amber-600">10:00 AM - 12:00 PM • Siguiente</span>
+            <h4 class="font-bold text-sm text-slate-800 mt-0.5">Usabilidad y Experiencia de Usuario</h4>
+            <p class="text-xs text-slate-500 mt-1">Bloque B • Salón 304</p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-slate-300 shadow-xs">
+            <span class="text-[11px] font-bold text-slate-400">02:00 PM - 04:00 PM • Tarde</span>
+            <h4 class="font-bold text-sm text-slate-800 mt-0.5">Producción Multimedia</h4>
+            <p class="text-xs text-slate-500 mt-1">Laboratorio Audiovisual • Bloque C</p>
+          </div>
+        </div>
+
+        <!-- ================================= -->
+        <!-- TAB 3: NOTAS                      -->
+        <!-- ================================= -->
+        <div id="tab-notas" class="hidden space-y-3 animate-fade">
+          <div class="flex justify-between items-center">
+            <h3 class="font-extrabold text-slate-900 text-base">Calificaciones</h3>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Periodo 2026-2</span>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-sm text-slate-800">Usabilidad y UX</h4>
+              <span class="font-extrabold text-sm text-blue-700">4.7</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-full rounded-full" style="width: 94%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Corte 1: 4.6 • Corte 2: 4.8 • Parcial: En curso</p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-sm text-slate-800">Diseño de Interfaces</h4>
+              <span class="font-extrabold text-sm text-emerald-600">4.5</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div class="bg-emerald-500 h-full rounded-full" style="width: 90%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Corte 1: 4.4 • Corte 2: 4.6</p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-sm text-slate-800">Producción Multimedia</h4>
+              <span class="font-extrabold text-sm text-indigo-600">4.3</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div class="bg-indigo-500 h-full rounded-full" style="width: 86%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Corte 1: 4.2 • Corte 2: 4.4</p>
+          </div>
+        </div>
+
+        <!-- ================================= -->
+        <!-- TAB 4: SERVICIOS Y SALAS          -->
+        <!-- ================================= -->
+        <div id="tab-servicios" class="hidden space-y-4 animate-fade">
+          
+          <!-- Disponibilidad de Salas -->
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base mb-2">Salas Disponibles Ahora</h3>
+            <div class="space-y-2.5">
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex justify-between items-center">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <h4 class="font-bold text-xs text-slate-800">Sala Diseño Mac 2</h4>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Bloque A • Libre hasta 2:00 PM</p>
+                </div>
+                <button onclick="showToast('Puesto reservado por 1 hora en Sala Mac 2')" class="text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition">
+                  Apartar
+                </button>
+              </div>
+
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex justify-between items-center">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <h4 class="font-bold text-xs text-slate-800">Biblioteca • Zona Grupal</h4>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Piso 1 • 4 mesas disponibles</p>
+                </div>
+                <button onclick="showToast('Mesa grupal apartada con tu Carnet QR')" class="text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition">
+                  Apartar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trámites en 1 Clic -->
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base mb-2">Trámites en 1 Clic</h3>
+            <div class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+              <button onclick="showToast('Descargando Certificado_Estudio_IUB.pdf...')" class="w-full p-3.5 flex justify-between items-center hover:bg-slate-50 transition text-left">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">📄 Certificado de Estudio Activo</p>
+                  <p class="text-[11px] text-slate-400">Generación instantánea con firma digital</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs">PDF ↓</span>
+              </button>
+
+              <button onclick="showToast('Descargando Volante_Matricula_2026.pdf...')" class="w-full p-3.5 flex justify-between items-center hover:bg-slate-50 transition text-left">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">💳 Volante de Matrícula</p>
+                  <p class="text-[11px] text-slate-400">Estado: Paz y Salvo</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs">PDF ↓</span>
+              </button>
+
+              <button onclick="toggleQRModal(true)" class="w-full p-3.5 flex justify-between items-center hover:bg-slate-50 transition text-left">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">💻 Préstamo de Portátil / Equipos</p>
+                  <p class="text-[11px] text-slate-400">Muestra tu QR en Audiovisuales</p>
+                </div>
+                <span class="text-slate-600 font-bold text-xs">QR →</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Barra de Navegación Inferior (4 Pestañas - Ergonomía Táctil) -->
+      <div class="bg-white border-t border-slate-200 px-4 py-2.5 flex justify-around items-center">
+        <button onclick="switchTab('inicio')" id="nav-inicio" class="flex flex-col items-center gap-1 text-blue-700 font-bold text-[11px]">
+          <span class="text-lg leading-none">🏠</span>
+          <span>Inicio</span>
+        </button>
+        <button onclick="switchTab('horario')" id="nav-horario" class="flex flex-col items-center gap-1 text-slate-400 font-semibold text-[11px]">
+          <span class="text-lg leading-none">📅</span>
+          <span>Horario</span>
+        </button>
+        <button onclick="switchTab('notas')" id="nav-notas" class="flex flex-col items-center gap-1 text-slate-400 font-semibold text-[11px]">
+          <span class="text-lg leading-none">📊</span>
+          <span>Notas</span>
+        </button>
+        <button onclick="switchTab('servicios')" id="nav-servicios" class="flex flex-col items-center gap-1 text-slate-400 font-semibold text-[11px]">
+          <span class="text-lg leading-none">⚡</span>
+          <span>Servicios</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: SOLUCIÓN RÁPIDA DE FALLO DE LOGIN -->
+    <!-- ========================================== -->
+    <div id="modal-help" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-30 animate-fade">
+      <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Asistente de Acceso</span>
+          <button onclick="toggleHelpModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+        </div>
+        <h3 class="font-extrabold text-base text-slate-900">¿Tu usuario y clave no funcionan?</h3>
+        <p class="text-xs text-slate-500">Elige una vía alterna para entrar sin depender de soporte técnico:</p>
+
+        <div class="space-y-2 pt-1">
+          <button onclick="resolveLoginIssue('Credenciales sincronizadas con directorio activo')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-blue-600 hover:bg-blue-50/50 text-left transition">
+            <p class="text-xs font-bold text-slate-800">🔄 Resincronizar contraseña institucional</p>
+            <p class="text-[11px] text-slate-400">Corrige el error de token caducado al instante</p>
+          </button>
+
+          <button onclick="resolveLoginIssue('Acceso concedido mediante Código Temporal (OTP)')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-blue-600 hover:bg-blue-50/50 text-left transition">
+            <p class="text-xs font-bold text-slate-800">📩 Entrar con código único al correo personal</p>
+            <p class="text-[11px] text-slate-400">Omite la contraseña y valida tu identidad en 1 paso</p>
+          </button>
+        </div>
+
+        <button onclick="toggleHelpModal(false)" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs mt-2">
+          Cancelar
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: CARNET QR OFFLINE                 -->
+    <!-- ========================================== -->
+    <div id="modal-qr" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-6 z-30 animate-fade">
+      <div class="bg-white w-full rounded-3xl p-6 text-center shadow-2xl">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Modo Offline Activo</span>
+        <h3 class="font-extrabold text-lg text-slate-900 mt-3">Carnet Digital IUB</h3>
+        <p class="text-xs text-slate-500">Válido para portería, biblioteca y laboratorios</p>
+        
+        <div class="my-5 mx-auto w-44 h-44 bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center">
+          <svg class="w-full h-full text-slate-900" viewBox="0 0 100 100" fill="currentColor">
+            <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="17" width="11" height="11"/>
+            <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="72" y="17" width="11" height="11"/>
+            <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="72" width="11" height="11"/>
+            <rect x="45" y="15" width="8" height="8"/>
+            <rect x="45" y="30" width="8" height="18"/>
+            <rect x="15" y="45" width="18" height="8"/>
+            <rect x="42" y="55" width="15" height="15"/>
+            <rect x="65" y="48" width="10" height="22"/>
+            <rect x="80" y="60" width="10" height="28"/>
+            <rect x="48" y="80" width="22" height="10"/>
+          </svg>
+        </div>
+
+        <p class="text-xs font-bold text-slate-800">William De La Hoz</p>
+        <p class="text-[11px] text-slate-400 mb-4">Tecnología en Diseño Gráfico</p>
+
+        <button onclick="toggleQRModal(false)" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs">
+          Cerrar Carnet
+        </button>
+      </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg text-center z-40 animate-fade">
+    </div>
+
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function loginSuccess() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-app').classList.remove('hidden');
+      showToast('Sesión iniciada correctamente (SSO Verificado)');
+    }
+
+    function loginBiometric() {
+      showToast('Verificando huella digital...');
+      setTimeout(() => {
+        loginSuccess();
+      }, 600);
+    }
+
+    function resolveLoginIssue(msg) {
+      toggleHelpModal(false);
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-app').classList.remove('hidden');
+      showToast(msg);
+    }
+
+    function logout() {
+      document.getElementById('screen-app').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      ['inicio', 'horario', 'notas', 'servicios'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const nav = document.getElementById('nav-' + t);
+        nav.classList.remove('text-blue-700', 'font-bold');
+        nav.classList.add('text-slate-400', 'font-semibold');
+      });
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + tabName);
+      activeNav.classList.remove('text-slate-400', 'font-semibold');
+      activeNav.classList.add('text-blue-700', 'font-bold');
+    }
+
+    function toggleQRModal(show) {
+      const modal = document.getElementById('modal-qr');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function toggleHelpModal(show) {
+      const modal = document.getElementById('modal-help');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function toggleLocationGuide() {
+      const guide = document.getElementById('location-guide');
+      guide.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
